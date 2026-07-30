@@ -1,0 +1,59 @@
+QT += core widgets gui
+
+CONFIG += c++17
+
+TARGET = flowChart
+TEMPLATE = app
+
+SOURCES += \
+    main.cpp \
+    src/mainwindow/MainWindow.cpp \
+    src/home/HomePage.cpp \
+    src/editor/EditorWidget.cpp \
+    src/editor/GridCanvas.cpp \
+    src/editor/ToolBar.cpp \
+    src/editor/NewProjectDialog.cpp \
+    src/elements/ElementManager.cpp \
+    src/elements/FlowNode.cpp \
+    src/elements/FlowConnection.cpp \
+    src/elements/Layer.cpp \
+    src/custom/CustomElementDialog.cpp \
+    src/custom/CustomConnectionDialog.cpp \
+    src/custom/CustomLayerIconDialog.cpp \
+    src/utils/FileManager.cpp
+
+HEADERS += \
+    src/mainwindow/MainWindow.h \
+    src/home/HomePage.h \
+    src/editor/EditorWidget.h \
+    src/editor/GridCanvas.h \
+    src/editor/ToolBar.h \
+    src/editor/NewProjectDialog.h \
+    src/elements/ElementManager.h \
+    src/elements/FlowNode.h \
+    src/elements/FlowConnection.h \
+    src/elements/Layer.h \
+    src/custom/CustomElementDialog.h \
+    src/custom/CustomConnectionDialog.h \
+    src/custom/CustomLayerIconDialog.h \
+    src/utils/FileManager.h \
+    src/utils/Constants.h
+
+FORMS += \
+    src/mainwindow/MainWindow.ui \
+    src/home/HomePage.ui \
+    src/editor/NewProjectDialog.ui \
+    src/custom/CustomElementDialog.ui \
+    src/custom/CustomConnectionDialog.ui \
+    src/custom/CustomLayerIconDialog.ui
+
+RESOURCES += resources/resources.qrc
+
+DESTDIR = $$PWD/bin
+OBJECTS_DIR = $$PWD/build/obj
+MOC_DIR = $$PWD/build/moc
+RCC_DIR = $$PWD/build/rcc
+UI_DIR = $$PWD/build/ui
+
+# Windows specific
+win32: RC_ICONS = resources/app.ico
